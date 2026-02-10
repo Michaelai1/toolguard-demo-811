@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>811 Command Center - ToolGuard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">ToolGuard</h1>
+            <span class="tagline">811 Compliance</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item">Dashboard</a>
+            <a href="#" class="nav-item active">811 Compliance</a>
+            <a href="#" class="nav-item">Equipment</a>
+            <a href="#" class="nav-item">Safety</a>
+            <a href="#" class="nav-item">Reports</a>
+            <a href="#" class="nav-item">Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h2>811 Command Center</h2>
+            <p class="subtitle">Green means Go • Track tickets • Report incidents</p>
+        </header>
+
+        <!-- Top Stats Row -->
+        <section class="stats-row">
+            <div class="stat-card stat-green">
+                <div class="stat-icon">🟢</div>
+                <div class="stat-content">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Clear to Dig</div>
+                </div>
+            </div>
+            <div class="stat-card stat-yellow">
+                <div class="stat-icon">🟡</div>
+                <div class="stat-content">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Pending Response</div>
+                </div>
+            </div>
+            <div class="stat-card stat-red">
+                <div class="stat-icon">🔴</div>
+                <div class="stat-content">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">Expiring < 48h</div>
+                </div>
+            </div>
+            <div class="stat-card stat-white">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-content">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Damages (YTD)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content: Split View -->
+        <section class="content-grid">
+            <!-- Left Side: Active Dig Tickets Table -->
+            <div class="tickets-panel">
+                <div class="panel-header">
+                    <h3>Active Dig Tickets</h3>
+                    <button class="btn-secondary">Refresh All</button>
+                </div>
+                <div class="table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Job Site</th>
+                                <th>Ticket #</th>
+                                <th>Legal Start Time</th>
+                                <th>Utility Responses</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Row 1: Ready -->
+                            <tr class="ticket-row ready">
+                                <td>
+                                    <span class="status-badge status-ready">🟢 READY</span>
+                                </td>
+                                <td class="job-site">River Rd Phase 2</td>
+                                <td class="ticket-number">#A24-001</td>
+                                <td class="start-time">Now</td>
+                                <td>
+                                    <div class="utility-responses">
+                                        <span class="response-count">5/5</span>
+                                        <div class="utility-list">
+                                            <span class="utility-item success">Gas✅</span>
+                                            <span class="utility-item success">Elec✅</span>
+                                            <span class="utility-item success">Fiber✅</span>
+                                            <span class="utility-item success">Water✅</span>
+                                            <span class="utility-item success">Sewer✅</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-action">View Map</button>
+                                </td>
+                            </tr>
+                            <!-- Row 2: Waiting -->
+                            <tr class="ticket-row waiting">
+                                <td>
+                                    <span class="status-badge status-waiting">🟡 WAITING</span>
+                                    <span class="time-remaining">(14h rem)</span>
+                                </td>
+                                <td class="job-site">The Vue Apts</td>
+                                <td class="ticket-number">#A24-009</td>
+                                <td class="start-time">Tomorrow, 8:00 AM</td>
+                                <td>
+                                    <div class="utility-responses">
+                                        <span class="response-count">3/5</span>
+                                        <div class="utility-list">
+                                            <span class="utility-item success">Gas✅</span>
+                                            <span class="utility-item success">Elec✅</span>
+                                            <span class="utility-item missing">Fiber❌</span>
+                                            <span class="utility-item success">Water✅</span>
+                                            <span class="utility-item missing">Sewer❌</span>
+                                        </div>
+                                        <div class="hover-detail" title="Waiting on: AT&T Fiber, City Sewer">ⓘ</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-action">Refresh Status</button>
+                                </td>
+                            </tr>
+                            <!-- Row 3: Expired -->
+                            <tr class="ticket-row expired">
+                                <td>
+                                    <span class="status-badge status-expired">🔴 EXPIRED</span>
+                                </td>
+                                <td class="job-site">Main St Extension</td>
+                                <td class="ticket-number">#A24-005</td>
+                                <td class="start-time">Expired</td>
+                                <td>
+                                    <div class="utility-responses">
+                                        <span class="response-count">5/5</span>
+                                        <div class="utility-list">
+                                            <span class="utility-item success">Gas✅</span>
+                                            <span class="utility-item success">Elec✅</span>
+                                            <span class="utility-item success">Fiber✅</span>
+                                            <span class="utility-item success">Water✅</span>
+                                            <span class="utility-item success">Sewer✅</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-action btn-renew">Renew Ticket</button>
+                                </td>
+                            </tr>
+                            <!-- Row 4: Conflict -->
+                            <tr class="ticket-row conflict">
+                                <td>
+                                    <span class="status-badge status-conflict">⚠️ CONFLICT</span>
+                                </td>
+                                <td class="job-site">Parking Lot B</td>
+                                <td class="ticket-number">#A24-012</td>
+                                <td class="start-time">Manual Review</td>
+                                <td>
+                                    <div class="utility-responses">
+                                        <span class="response-count">4/5</span>
+                                        <div class="utility-list">
+                                            <span class="utility-item success">Gas✅</span>
+                                            <span class="utility-item conflict">Elec⚠️</span>
+                                            <span class="utility-item success">Fiber✅</span>
+                                            <span class="utility-item success">Water✅</span>
+                                            <span class="utility-item missing">Sewer❌</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn-action btn-warning">Review Conflict</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Side: Damage Prevention Panel -->
+            <div class="damage-panel">
+                <div class="panel-header">
+                    <h3>Damage Prevention</h3>
+                </div>
+                <div class="damage-content">
+                    <button class="btn-strike" id="reportStrikeBtn">
+                        🔴 Report Utility Strike
+                    </button>
+                    
+                    <div class="incident-feed">
+                        <h4>Recent Incidents & Reports</h4>
+                        <div class="incident-list">
+                            <div class="incident-item">
+                                <div class="incident-header">
+                                    <span class="incident-type">Fiber Strike</span>
+                                    <span class="incident-date">2 weeks ago</span>
+                                </div>
+                                <div class="incident-details">
+                                    <p><strong>Cause:</strong> Mismarked Line</p>
+                                    <p><strong>Status:</strong> <span class="status-closed">Closed - No Fault</span></p>
+                                </div>
+                            </div>
+                            <div class="incident-item">
+                                <div class="incident-header">
+                                    <span class="incident-type">Gas Line Nick</span>
+                                    <span class="incident-date">1 month ago</span>
+                                </div>
+                                <div class="incident-details">
+                                    <p><strong>Cause:</strong> Hand Dig Error</p>
+                                    <p><strong>Status:</strong> <span class="status-resolved">Resolved</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Report Strike Modal -->
+    <div class="modal-overlay" id="strikeModal">
+        <div class="modal-content">
+            <div class="modal-header modal-header-red">
+                <h2>UTILITY STRIKE REPORT</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form class="strike-form" id="strikeForm">
+                <div class="form-group">
+                    <label for="ticketNumber">Ticket #</label>
+                    <select id="ticketNumber" name="ticketNumber" required>
+                        <option value="">Select Active Job</option>
+                        <option value="A24-001">#A24-001 - River Rd Phase 2</option>
+                        <option value="A24-009">#A24-009 - The Vue Apts</option>
+                        <option value="A24-012">#A24-012 - Parking Lot B</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="utilityType">Utility Hit</label>
+                    <select id="utilityType" name="utilityType" required>
+                        <option value="">Select Utility</option>
+                        <option value="gas">Gas</option>
+                        <option value="electric">Electric</option>
+                        <option value="fiber">Fiber</option>
+                        <option value="water">Water</option>
+                        <option value="sewer">Sewer</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="strikeTime">Time of Strike</label>
+                    <input type="datetime-local" id="strikeTime" name="strikeTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Were markings accurate?</label>
+                    <div class="toggle-group">
+                        <button type="button" class="toggle-btn" data-value="yes">Yes</button>
+                        <button type="button" class="toggle-btn active" data-value="no">No</button>
+                    </div>
+                    <div class="alert-warning" id="markingAlert">
+                        ⚠️ TAKE PHOTOS OF MARKS IMMEDIATELY
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="rootCause">Root Cause</label>
+                    <select id="rootCause" name="rootCause" required>
+                        <option value="">Select Cause</option>
+                        <option value="mismarked">Markings were wrong/missing</option>
+                        <option value="excavator">Excavator Error</option>
+                        <option value="handdig">Hand Dig Error</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="photos">Photos <span class="required">(Required)</span></label>
+                    <input type="file" id="photos" name="photos" multiple accept="image/*" required>
+                    <small>Upload photos of the hole and paint marks</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="Additional details about the incident..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-submit">Submit & Notify Safety Officer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-content">
+            <span class="success-icon">✓</span>
+            <span class="success-text">Report Filed. Legal Team Notified.</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
